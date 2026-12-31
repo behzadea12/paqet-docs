@@ -1,0 +1,93 @@
+:root {
+  --vp-c-brand-1: #0d9488;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0f766e;
+  --vp-c-brand-soft: rgba(20, 184, 166, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #14b8a6 20%, #6366f1);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #14b8a6 50%, #6366f1 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+.dark { --vp-c-bg: #0b1020; --vp-c-bg-alt: #0e1528; --vp-c-bg-soft: #141c33; }
+
+/* Persian: Vazirmatn everywhere in RTL pages, Latin keeps Inter */
+html[lang='fa-IR'] {
+  --vp-font-family-base: 'Vazirmatn Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+html[lang='fa-IR'] .vp-doc p, html[lang='fa-IR'] .vp-doc li { line-height: 2; }
+html[dir='rtl'] .vp-doc div[class*='language-'], html[dir='rtl'] .vp-doc pre { direction: ltr; text-align: left; }
+html[dir='rtl'] .vp-doc :not(pre) > code { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+html[dir='rtl'] .vp-doc table { direction: rtl; }
+.vp-doc table { display: table; width: 100%; }
+@media (max-width: 640px) { .vp-doc table { display: block; overflow-x: auto; } }
+.lang-pick { display: flex; gap: 16px; justify-content: center; margin-top: 32px; flex-wrap: wrap; }
+.lang-pick a { padding: 14px 28px; border-radius: 12px; border: 1px solid var(--vp-c-divider); font-size: 18px; text-decoration: none !important; }
+.lang-pick a:hover { border-color: var(--vp-c-brand-1); }
+.lang-home { text-align: center; padding: 96px 24px; }
+.lang-home img { margin: 0 auto 16px; }
+.lang-home h1 { font-size: 32px; font-weight: 700; }
+.lang-home p { opacity: .75; margin-top: 8px; }
+
+/* Long keys and headings wrap instead of widening the page */
+.vp-doc :not(pre) > code,
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+html[dir='rtl'] .vp-doc :not(pre) > code {
+  display: inline;
+  white-space: normal;
+}
+
+/* On phones, wide tables become stacked rows so every column stays readable */
+@media (max-width: 768px) {
+  .vp-doc table.is-labeled {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+    border: 0;
+  }
+  .vp-doc table.is-labeled thead { display: none; }
+  .vp-doc table.is-labeled tbody,
+  .vp-doc table.is-labeled tr,
+  .vp-doc table.is-labeled td {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+  .vp-doc table.is-labeled tr {
+    margin: 0 0 12px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--vp-c-bg);
+  }
+  .vp-doc table.is-labeled td {
+    display: grid;
+    grid-template-columns: minmax(5.5rem, 34%) 1fr;
+    gap: 8px 12px;
+    border: 0;
+    border-top: 1px solid var(--vp-c-divider);
+    padding: 8px 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  .vp-doc table.is-labeled tr td:first-child { border-top: 0; }
+  .vp-doc table.is-labeled td::before {
+    content: attr(data-label);
+    color: var(--vp-c-text-2);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .vp-doc table.is-labeled td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
